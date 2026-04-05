@@ -6,36 +6,6 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
-@app.route('/test-solution', methods=['POST'])
-def test_solution():
-    data = request.json
-    time_taken = data.get("time")
-    sorted_items = data.get("items", [])
-    
-    print("-" * 30)
-    print(f"Time:      {time_taken}ms")
-    print(f"Item Count: {len(sorted_items)}")
-    print(f"Sorted List: {', '.join(sorted_items[:5])}...")
-    print("-" * 30)
-
-    # test
-    if time_taken < 5 and sorted_items == sorted(sorted_items):
-        submit()
-
-        return jsonify({
-            "status": "success", 
-            "message": f"Test Passed"
-        }), 200
-    
-
-    return jsonify({
-        "status": "success", 
-        "message": f"Test Failed"
-    }), 200
-
-
-
-
 def submit():
     # Retrieve tokens from environment variables
     supabase_token = os.getenv("SUPABASE_ACCESS_TOKEN")
@@ -65,6 +35,33 @@ def submit():
                 "status": "success", 
                 "message": f"Test Failed"
             }), 200
+
+@app.route('/test-solution', methods=['POST'])
+def test_solution():
+    data = request.json
+    time_taken = data.get("time")
+    sorted_items = data.get("items", [])
+    
+    print("-" * 30)
+    print(f"Time:      {time_taken}ms")
+    print(f"Item Count: {len(sorted_items)}")
+    print(f"Sorted List: {', '.join(sorted_items[:5])}...")
+    print("-" * 30)
+
+    # test
+    if time_taken < 5 and sorted_items == sorted(sorted_items):
+        submit()
+
+        return jsonify({
+            "status": "success", 
+            "message": f"Test Passed"
+        }), 200
+    
+
+    return jsonify({
+        "status": "success", 
+        "message": f"Test Failed"
+    }), 200
 
 if __name__ == '__main__':
     app.run(port=54321, debug=True)
