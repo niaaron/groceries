@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Sorter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Grocery List</h2>
+    
+    <div class="input-group">
+        <input type="text" id="itemInput" placeholder="Add an item...">
+        <button class="add-btn" onclick="addItem()">Add</button>
+    </div>
+
+    <ul id="groceryList"></ul>
+
+    <div>
+        <button class="sort-btn" onclick="runSort()">Sort</button>
+    </div>
+    
+    <div id="stats" class="stats"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
